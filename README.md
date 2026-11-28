@@ -8,7 +8,7 @@ Seriye Angular 12 ile başlayıp her sürümün getirdiği yeniliklerle Angular 
 ```bash
 git clone https://github.com/mertozenegitim/angular.git
 cd angular
-git switch bolum-01-angular-nedir
+git switch bolum-02-kurulum
 ```
 
 Her branch'in README'sinde o bölümde ne yaptığımızı ve kodu nasıl çalıştıracağını bulabilirsin.
@@ -17,7 +17,9 @@ Her branch'in README'sinde o bölümde ne yaptığımızı ve kodu nasıl çalı
 
 | No | Bölüm | Angular | Node | Branch |
 |---|---|---|---|---|
-| 01 | Angular Nedir, Neden Var? | 12.2 | 16 | [`bolum-01-angular-nedir`](../../tree/bolum-01-angular-nedir) |
+| 02 | Angular Kurulumu ve İlk Proje | 12.2 | 16 | `bolum-02-kurulum` (yakında) |
+
+1. bölüm ("Angular Nedir, Neden Var?") kavramsal bir giriş olduğu için kodu yok.
 
 ## Node sürümleri
 Bölümler farklı Angular sürümleriyle yazıldığı için farklı Node sürümleri istiyor. Node'u
