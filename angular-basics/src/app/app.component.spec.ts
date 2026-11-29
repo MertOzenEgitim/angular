@@ -22,10 +22,11 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('angular-basics');
   });
 
-  it('should render title', () => {
+  // Updated in episode 02: the welcome page was replaced with our own heading.
+  it('should render the heading', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('angular-basics app is running!');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Merhaba Angular!');
   });
 });
