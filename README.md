@@ -17,7 +17,7 @@ Her branch'in README'sinde o bölümde ne yaptığımızı ve kodu nasıl çalı
 
 | No | Bölüm | Angular | Node | Branch |
 |---|---|---|---|---|
-| 02 | Angular Kurulumu ve İlk Proje | 12.2 | 16 | `bolum-02-kurulum` (yakında) |
+| 02 | Angular Kurulumu ve İlk Proje | 12.2 | 16 | [`bolum-02-kurulum`](https://github.com/MertOzenEgitim/angular/tree/bolum-02-kurulum) |
 
 1. bölüm ("Angular Nedir, Neden Var?") kavramsal bir giriş olduğu için kodu yok.
 
