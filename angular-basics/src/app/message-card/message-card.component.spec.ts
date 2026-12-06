@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { BadgeComponent } from '../badge/badge.component';
 import { MessageCardComponent } from './message-card.component';
 
 describe('MessageCardComponent', () => {
@@ -8,7 +9,7 @@ describe('MessageCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MessageCardComponent ]
+      declarations: [ MessageCardComponent, BadgeComponent ]
     })
     .compileComponents();
   });
@@ -21,5 +22,11 @@ describe('MessageCardComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should render the subject and the sender', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h3')?.textContent).toContain('Toplantı notları');
+    expect(compiled.querySelector('p')?.textContent).toContain('Ayşe Yılmaz');
   });
 });

@@ -1,23 +1,16 @@
-# Bölüm 02 · Angular Kurulumu ve İlk Proje
+# Bölüm 03 · Angular'da İlk Component
 
-Bu branch, Angular serisinin 2. bölümünün kodu. Bu bölümde geliştirme ortamını sıfırdan hazırladık ve Angular CLI 12 ile ilk projemizi oluşturduk.
+Bu branch, Angular serisinin 3. bölümünün kodu. Bu bölümde AppComponent'in içine baktık, `@Component` decorator'ının ayarlarını tanıdık ve Angular CLI ile kendi component'lerimizi ürettik.
 
 | Klasör | Ne var? |
 |---|---|
-| `angular-basics/` | `ng new angular-basics` ile oluşturulan Angular 12 projesi. Hoş geldin sayfası bölümün sonundaki küçük denemeyle değiştirildi. |
+| `angular-basics/` | Bölüm 02'deki proje. Üzerine küçük bir "gelen kutusu" ekranı kuruldu: `MessageCardComponent` ve inline yazılmış `BadgeComponent`. |
 
 ## Gerekenler
 - **Node.js 16** (Angular 12, Node 17 ve sonrasında `ERR_OSSL_EVP_UNSUPPORTED` hatası verir)
 - **Angular CLI 12** (isteğe bağlı; `npm start` projenin kendi CLI'ını kullanır)
 
-Node sürümlerini nvm ile yönetmeni öneririm: Windows'ta [nvm-windows](https://github.com/coreybutler/nvm-windows), macOS ve Linux'ta [nvm](https://github.com/nvm-sh/nvm).
-
-```bash
-nvm install 16.20.2
-nvm use 16.20.2
-npm install -g @angular/cli@12
-ng version
-```
+Kurulum adımları Bölüm 02'nin branch'inde: [`bolum-02-kurulum`](https://github.com/MertOzenEgitim/angular/tree/bolum-02-kurulum).
 
 ## Çalıştırmak
 ```bash
@@ -25,23 +18,28 @@ cd angular-basics
 npm install
 npm start          # = ng serve
 ```
-Tarayıcıda **http://localhost:4200** adresini aç. Durdurmak için terminalde `Ctrl+C`.
-
-macOS ve Linux'ta `angular-basics` klasöründe `nvm use` yazman yeterli, `.nvmrc` dosyası doğru Node sürümünü seçer.
-
-## Windows'ta `ng` çalışmazsa
-PowerShell "running scripts is disabled on this system" hatası verirse, kendi kullanıcın için yerel betiklere izin ver:
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-Ya da komutları PowerShell yerine Komut İstemi'nde (cmd) çalıştır.
+Tarayıcıda **http://localhost:4200** adresini aç. Testler için `npm test` (7 test geçiyor).
 
 ## Bu bölümde değişenler
-`ng new` ile oluşan projede yalnızca şu iki dosya değişti:
-- `src/app/app.component.html`: hoş geldin sayfası yerine kendi başlığımız
-- `src/app/app.component.spec.ts`: "should render title" testi yeni başlığa göre güncellendi (`ng test` ile 3 test geçiyor)
+| Dosya | Ne oldu? |
+|---|---|
+| `src/app/app.component.ts` · `.html` | Başlık artık `title` property'sinden geliyor (`{{ title }}`, interpolation). Altında bir `<app-message-card>` var. |
+| `src/app/message-card/` | `ng generate component message-card` ile üretildi. `subject` ve `sender` property'lerini bir kartta gösteriyor. |
+| `src/app/badge/badge.component.ts` | `ng g c badge --inline-template --inline-style` ile üretildi. Template ve stil decorator'ın içinde. |
+| `src/app/app.module.ts` | CLI iki component'i `declarations` listesine kendisi ekledi. |
+| `src/styles.css` | Bütün uygulamaya ait global stil (font ve kenar boşluğu). |
+| `*.spec.ts` | Testler yeni başlığa ve component'lere göre güncellendi. |
 
-Proje şu ayarlarla oluşturuldu: routing yok, stil CSS, strict mode açık (Angular 12 varsayılanı), Angular CLI 12.2.18.
+Component tree:
+```
+AppComponent            (app-root)
+└── MessageCardComponent  (app-message-card)
+    └── BadgeComponent      (app-badge)
+```
+
+## Kendin dene
+1. `ng g c contact-card` ile yeni bir component üret. Class'ına `name`, `email` ve `city` property'lerini ekle, template'te bir kart içinde göster ve `app.component.html`'e üç kez yerleştir.
+2. `app.module.ts`'te `declarations` listesinden `ContactCardComponent` satırını sil, terminaldeki `is not a known element` hatasını oku, sonra satırı geri koy.
 
 ---
-Yazılı ders: https://www.mertozen.com/blog/angular-kurulumu-ve-ilk-proje-ortami-sifirdan-hazirlamak
+Yazılı ders: https://www.mertozen.com/blog/angularda-ilk-component-decorator-selector-ve-template-anatomisi
