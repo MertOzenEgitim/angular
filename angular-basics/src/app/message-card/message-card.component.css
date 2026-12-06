@@ -1,0 +1,14 @@
+.card {
+  max-width: 3600px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+h3 {
+  color: crimson;
+}
+p {
+  color: teal;
+}
